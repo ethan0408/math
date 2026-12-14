@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abstract thinking lab</title>
+<meta name="claude:search" content="An interactive, Brilliant-style course for children aged 8 to 13 on the search for life beyond Earth. Thirteen long lessons, each enough for a full class: the history of the search from the Nebra sky disc, Babylon and Polynesian navigators to Galileo, jungle Venus and canal Mars, Mariner, Venera and Viking, SETI, the Wow! signal and the Golden Record; the solar system, the Goldilocks zone, space telescopes (Hubble, Kepler, Webb, Roman), Mars rovers, life in the clouds of Venus, ocean moons Europa and Enceladus, Europa Clipper, Titan and Dragonfly, exoplanets and biosignatures. Each lesson has an animated video, a prediction, an experiment, reading cards, quizzes, a challenge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141c);--ink:light-dark(#15172a,#f2f4fb);--soft:light-dark(#5d6075,#a7abc0);--card:light-dark(#f2f8fd,#19202c);--line:light-dark(#dbe7f1,#2b3444);--sky:#38b6ff;--sun:#ffd23f;--acc:#ff5a5f;--okbg:light-dark(#e3f6e9,#123222);--ok:light-dark(#17703b,#7be3a6);--nobg:light-dark(#fff1dc,#3a2a12);--no:light-dark(#9a5a00,#ffc46b);--btn:light-dark(#15172a,#f2f4fb);--btnink:light-dark(#fff,#15172a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);font-weight:800;cursor:pointer;transition:transform .12s}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes in{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{padding-bottom:64px}
+.hero{background:#ffe08a;color:#0d1530;padding:clamp(24px,5vw,48px) max(5vw,16px) clamp(28px,5vw,56px)}
+.hero .in{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,60px)}
+.hero p{margin:10px 0 0;font-weight:800;font-size:19px;max-width:44ch}
+.hero svg{width:100%;animation:bob 2.4s ease-in-out infinite}
+@media(max-width:560px){.hero .in{grid-template-columns:minmax(0,1fr) 110px}}
+.meter{margin-top:18px;height:14px;background:rgba(255,255,255,.5);border-radius:99px;overflow:hidden;max-width:420px}
+.meter i{display:block;height:100%;background:#0d1530;border-radius:99px;transition:width .6s}
+.topics{max-width:860px;margin:0 auto;padding:0 16px}
+.topic h2{font-size:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:34px 0 14px}.topic h2 span{width:20px;height:20px;border-radius:6px;border:2px solid var(--ink)}.topic h2 em{font-family:Nunito,sans-serif;font-style:normal;font-size:15px;color:var(--soft);font-weight:800;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:#15172a;border-radius:22px;padding:18px;border:3px solid #15172a;border-bottom-width:7px;animation:pop .45s both;position:relative;min-height:150px}
+.tile b{display:block;font-family:Fredoka,sans-serif;font-size:24px;line-height:1.1;margin-top:8px}
+.tile span{font-weight:700;font-size:15px}
+.tile svg{width:56px;height:56px}
+.tile .done{position:absolute;top:12px;right:12px;background:#15172a;color:#fff;border-radius:99px;padding:0 10px;font-weight:800;font-size:14px}
+</style>
+<div id="home" hidden>
+  <div class="hero"><div class="in">
+    <div>
+      <h1>Abstract thinking lab</h1>
+      <p>Learn to think like a mathematician. Find rules, use letters for numbers, spot the same problem in a different form, and prove things are always true.</p>
+      <div class="meter" role="progressbar" aria-label="Course progress" id="meter"><i id="mfill" style="width:0"></i></div>
+    </div>
+    <svg viewBox="0 0 200 220" aria-hidden="true"><path d="M30 190 l50 -90 l50 90z" fill="#ff9b4a" stroke="#0d1530" stroke-width="6" stroke-linejoin="round"/><circle cx="140" cy="70" r="42" fill="#3d7bf0" stroke="#0d1530" stroke-width="6"/><rect x="104" y="128" width="72" height="72" rx="10" fill="#21a35a" stroke="#0d1530" stroke-width="6"/><text x="140" y="84" text-anchor="middle" font-size="44" font-weight="800" fill="#fff" font-family="Fredoka, sans-serif">n</text></svg>
+  </div></div>
+  <div id="tiles" class="topics"></div>
+</div>
+
+<style>
+.atl{display:flex;align-items:center;gap:16px;margin:22px 0 0;padding:16px 18px;border-radius:20px;background:#0b1030;color:#fff;text-decoration:none;border-bottom:5px solid #000;animation:pop .4s both}
+.atl b{display:block;font-size:22px}.atl small{color:#cfd6ff;font-weight:700;font-size:15px}
+.atl-i{flex:none;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb27a,#c1440e);box-shadow:0 0 0 6px rgba(255,255,255,.15)}
+.apl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.apl button{min-height:42px;font-size:16px;padding:0 14px}
+.apl button.on{background:var(--sky);color:#0d1530;border-color:#1f8ad0}.afl button{font-size:14px;min-height:36px}
+.anow{border-left:8px solid #17a35a}
+.mis{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:14px 0;border-bottom:2px solid var(--line);animation:in .3s both}
+.mis .yr{font-weight:800;font-size:18px;color:var(--soft)}.mis b{font-size:19px;margin-right:8px}.mis small{display:block;color:var(--soft);font-weight:700;margin-top:4px}.mis p{margin:6px 0 0}
+.pic{text-align:center}.art{width:110px;height:84px;background:linear-gradient(#eef3ff,#cfdcf8);border-radius:14px;padding:4px;display:block}.pic .yr{margin-top:6px;font-size:16px}
+.fls{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.flag{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px #0002}.fl-n{font-size:14px;font-weight:800;color:var(--soft)}
+@media(max-width:520px){.mis{grid-template-columns:92px 1fr}.art{width:88px;height:68px}}
+.chip{display:inline-block;color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;vertical-align:2px}
+</style>
+
+<style>
+#lesson{min-height:100%;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 16px;max-width:780px;width:100%;margin:0 auto}
+.x{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--soft);text-decoration:none;font-size:30px;line-height:1}
+.prog{flex:1;height:16px;background:var(--card);border-radius:99px;overflow:hidden;border:2px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--sky);border-radius:99px;transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.col{flex:1;max-width:780px;width:100%;margin:0 auto;padding:8px 16px 170px}
+.step{animation:in .4s ease-out both}
+.tag{display:inline-block;color:#15172a;font-weight:800;padding:2px 12px;border-radius:99px;font-size:15px}
+.step h2{font-size:clamp(32px,5.5vw,46px);margin:12px 0 10px}
+.step p{margin:0 0 12px;font-size:18px}
+.big{font-size:22px;font-weight:900}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:14px;animation:pop .45s both}
+.card h3{font-size:22px;margin-bottom:6px}
+.home-try{background:var(--sun);color:#15172a;border-color:var(--sun)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{text-align:left;min-height:56px;font-size:18px;padding:8px 18px}
+.opts button.sel{border-color:var(--sky);background:light-dark(#e3f4ff,#12293a)}
+.stage{margin:16px 0 0;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(10px,2vw,18px)}
+.stage canvas{width:100%;display:block;border-radius:16px;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.ctl label{font-weight:800}
+.ctl input[type=range]{flex:1;min-width:150px;accent-color:var(--acc);height:44px}
+.ctl .on{background:var(--acc);color:#fff;border-color:#b93a3e}
+.read{margin:10px 0 0;font-size:19px;font-weight:800;min-height:1.5em}
+.cap{margin:10px 0 0;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;min-height:2.6em;line-height:1.25}
+.player{display:flex;align-items:center;gap:10px;margin-top:10px}
+.player button{flex:none;width:96px;padding:0}
+.player input{flex:1;accent-color:var(--sky);height:44px}
+.player span{flex:none;font-weight:800;color:var(--soft);font-size:15px;width:4.5em;text-align:right}
+.foot{position:fixed;left:0;right:0;bottom:0;border-top:2px solid var(--line);background:var(--bg)}
+.foot.ok{background:var(--okbg);border-color:transparent;animation:up .3s ease-out}
+.foot.no{background:var(--nobg);border-color:transparent;animation:up .3s ease-out}
+.fin{max-width:780px;margin:0 auto;padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.fbk{font-weight:900;font-size:20px}
+.foot.ok .fbk{color:var(--ok)}.foot.no .fbk{color:var(--no)}
+.fbk small{display:block;font-weight:700;font-size:16px;color:var(--ink);max-width:52ch}
+#go{min-width:180px;min-height:54px;font-size:18px;background:var(--btn);color:var(--btnink);border-color:var(--btn);border-bottom-color:light-dark(#000,#b9b9c7)}
+.foot.ok #go{background:var(--ok);border-color:var(--ok);color:var(--btnink)}
+.shake{animation:shake .35s}
+.vid{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;text-decoration:none;color:var(--ink);background:var(--card);animation:pop .4s both}
+.vid:hover{border-color:var(--sky)}.vid b{display:block;font-size:18px;line-height:1.25}.vid small{color:var(--soft);font-weight:700;font-size:14px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;background:#e8453c;position:relative}.play::after{content:'';position:absolute;left:21px;top:16px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.sortl{display:grid;gap:10px;margin-top:12px}.srow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);animation:in .3s both}
+.srow>span:first-child{font-weight:800;font-size:17px}.sbtn{display:flex;gap:6px;flex-wrap:wrap}.sbtn button{min-height:40px;font-size:15px;padding:0 12px}.sbtn button.sel{background:var(--sky);color:#0d1530;border-color:#1f8ad0}
+.srow.good{border-color:var(--ok);background:var(--okbg)}.srow.bad{border-color:#e89a2a;background:var(--nobg);animation:shake .35s}
+
+.facts{display:grid;gap:10px;margin-top:12px}.fact{display:flex;gap:14px;align-items:flex-start;margin:0}.fact b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#0d1530;display:grid;place-items:center;font-size:17px}
+.burst{position:fixed;pointer-events:none;width:10px;height:10px;border-radius:2px;z-index:9}
+.num{height:44px;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);font-weight:800}
+</style>
+<div id="lesson" hidden>
+  <div class="topbar"><a href="#" class="x" aria-label="Back to all lessons">×</a><div class="prog" role="progressbar" aria-label="Lesson progress"><i id="pg"></i></div></div>
+  <main class="col"><div id="panel"></div><figure class="stage" id="stage" style="margin-inline:0"></figure></main>
+  <div class="foot" id="foot"><div class="fin"><div class="fbk" id="fbk" aria-live="polite"></div><button type="button" id="go">Continue</button></div></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const K={ink:'#15172a',sky:'#38b6ff',sun:'#ffd23f',acc:'#ff5a5f',water:'#5ec8f2',grass:'#5cc96b',white:'#fff'};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('abs-done')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('abs-done',JSON.stringify([...done]))}catch(e){}};
+
+const later=(f,ms)=>setTimeout(()=>{try{f()}catch(e){}},ms);
+/* ---------- drawing helpers (640 x 360 space) ---------- */
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>1-(1-cl(p))**3,lerp=(a,b,p)=>a+(b-a)*p,ph=(t,a,b)=>cl((t-a)/(b-a));
+function circ(x,cx,cy,r,f,s,lw=3){x.beginPath();x.arc(cx,cy,Math.max(r,0),0,Math.PI*2);if(f){x.fillStyle=f;x.fill()}if(s){x.lineWidth=lw;x.strokeStyle=s;x.stroke()}}
+function box(x,X,Y,w,h,r,f,s,lw=3){x.beginPath();x.roundRect(X,Y,w,h,r);if(f){x.fillStyle=f;x.fill()}if(s){x.lineWidth=lw;x.strokeStyle=s;x.stroke()}}
+function txt(x,t,X,Y,size=24,col=K.ink,al='center'){x.font=`700 ${size}px Fredoka, Nunito, sans-serif`;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)}
+function fizz(x,X,Y,s,t,say){
+  const b=Math.sin(t*3)*4;x.save();x.translate(X,Y+b);x.scale(s,s);
+  x.beginPath();x.moveTo(-14,-60);x.lineTo(14,-60);x.lineTo(14,-30);x.lineTo(40,20);x.quadraticCurveTo(46,40,26,42);x.lineTo(-26,42);x.quadraticCurveTo(-46,40,-40,20);x.lineTo(-14,-30);x.closePath();
+  x.fillStyle='#fff';x.fill();x.lineWidth=4;x.strokeStyle=K.ink;x.stroke();
+  x.save();x.clip();x.fillStyle=K.acc;x.fillRect(-50,4,100,40);x.restore();
+  box(x,-18,-68,36,10,4,K.sun,K.ink,4);
+  circ(x,-10,-12,5,K.ink);circ(x,10,-12,5,K.ink);circ(x,-8,-14,1.6,'#fff');circ(x,12,-14,1.6,'#fff');
+  x.beginPath();x.arc(0,-4,7,.2,Math.PI-.2);x.lineWidth=3;x.stroke();
+  for(let i=0;i<3;i++){const y=30-((t*30+i*14)%30);circ(x,-12+i*12,y,3,'rgba(255,255,255,.8)')}
+  x.restore();
+  if(say){x.save();x.font='700 20px Fredoka, sans-serif';const w=x.measureText(say).width+28;box(x,X-w/2,Y-130*s/1.1-40,w,40,14,'#fff',K.ink,3);txt(x,say,X,Y-130*s/1.1-13,20);x.restore()}
+}
+
+/* ---------- canvas + loop ---------- */
+let frame=null,lastT=0;
+const loop=ts=>{const t=ts/1000,dt=Math.min(.05,t-(lastT||t));lastT=t;if(frame)frame(t,dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+function mk(parent,H=360){
+  const c=document.createElement('canvas');parent.append(c);const x=c.getContext('2d');
+  const size=()=>{const w=c.clientWidth||640,d=devicePixelRatio||1;c.width=Math.round(w*d);c.height=Math.round(w*H/640*d);x.setTransform(c.width/640,0,0,c.width/640,0,0)};
+  const ro=new ResizeObserver(size);ro.observe(c);size();
+  return {c,x,H};
+}
+
+/* ---------- clip player ---------- */
+function clip(st,L){
+  st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="player"><button type="button" id="pp">Pause</button><input type="range" id="sc" min="0" max="${L.clip.D}" step="0.05" value="0" aria-label="Video position"><span id="tm"></span></div><p class="cap" id="cap" aria-live="polite"></p>`);
+  let t=0,playing=!RM;
+  const pp=$('#pp'),sc=$('#sc'),cap=$('#cap');
+  const ui=()=>{pp.textContent=playing?'Pause':t>=L.clip.D?'Replay':'Play';sc.value=t;$('#tm').textContent=`0:${String(Math.floor(t)).padStart(2,'0')} / 0:${String(L.clip.D).padStart(2,'0')}`;
+    const c=[...L.clip.caps].reverse().find(c=>c[0]<=t);cap.textContent=c?c[1]:''};
+  pp.onclick=()=>{if(t>=L.clip.D)t=0;playing=!playing;ui()};
+  sc.oninput=()=>{t=+sc.value;playing=false;ui()};
+  frame=(now,dt)=>{if(playing){t+=dt;if(t>=L.clip.D){t=L.clip.D;playing=false}}x.clearRect(0,0,640,360);L.clip.draw(x,t,now);ui()};
+}
+/* ===== Abstract thinking lab: lessons ===== */
+const INK='#15172a',BLU='#3d7bf0',RED='#ff5a5f',GRN='#21a35a',YEL='#ffd23f',PUR='#8a63d2',ORA='#ff9b4a';
+function paper(x){x.fillStyle='#fbfcff';x.fillRect(0,0,640,360);x.strokeStyle='#e4e9f6';x.lineWidth=1;for(let i=0;i<=640;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,360);x.stroke()}for(let j=0;j<=360;j+=32){x.beginPath();x.moveTo(0,j);x.lineTo(640,j);x.stroke()}}
+function stick(x,a,b,c,d,col=ORA){x.strokeStyle=col;x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();circ(x,c,d,3.5,RED)}
+function chip(x,s,X,Y,size=18,bg='#fff'){x.font=`700 ${size}px Fredoka, Nunito, sans-serif`;const w=x.measureText(s).width+22;box(x,X-w/2,Y-size,w,size*1.7,10,bg,INK,2);txt(x,s,X,Y+size*.3,size)}
+const num=(id,v,w=90)=>`<input type="number" id="${id}" value="${v}" class="num" style="width:${w}px" inputmode="numeric">`;
+
+/* ---------- 1. Growing patterns ---------- */
+function sticksRow(x,n,show,ox=40,oy=120,s=null){const S=s||Math.min(56,520/n);for(let i=0;i<n;i++){const X=ox+i*S;const c=show?(i%2?BLU:PUR):ORA;if(i==0)stick(x,X,oy,X,oy+S,show?RED:ORA);stick(x,X,oy,X+S,oy,c);stick(x,X+S,oy,X+S,oy+S,c);stick(x,X,oy+S,X+S,oy+S,c)}return S}
+const M_sticks={id:'sticks',title:'Growing patterns',tag:'Spot the rule',
+ intro:'How many matchsticks for 100 squares in a row? You could count them, or you could find a rule.',
+ clip:{D:12,caps:[[0,'One square takes 4 matchsticks.'],[2.4,'Two squares take 7. They share a side.'],[4.8,'Three take 10. Four take 13.'],[7.2,'Every new square only needs 3 more sticks.'],[9.6,'So what about 100 squares? You don\'t want to count them.']],
+  draw(x,t){paper(x);const n=Math.min(4,1+Math.floor(t/2.4));sticksRow(x,n,t>7.2,120,110,80);const v=[4,7,10,13][n-1];chip(x,`${n} square${n>1?'s':''}: ${v} sticks`,320,300,22);if(t>9.6)chip(x,'100 squares: ?',320,60,22,'#fff3c4')}},
+ predict:{q:'A row of 10 squares. How many matchsticks?',opts:['31','40','30'],a:0},
+ mission:'Drag to build longer rows. Then find a rule that works for ANY number of squares, and use it for 100.',
+ sim(st){st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><label for="sn">Squares</label><input type="range" id="sn" min="1" max="12" value="3"><b id="snv"></b></div><div class="ctl"><button type="button" id="sshow">Show the trick</button></div><div class="ctl"><label for="s100">Sticks for 100 squares?</label>${num('s100','')}<button type="button" id="schk">Check</button></div><p class="read" id="r"></p>`);
+  let show=false;$('#sshow').onclick=()=>{show=!show;$('#sshow').classList.toggle('on',show)};
+  $('#schk').onclick=()=>{const v=+$('#s100').value;if(v==301){burst();$('#r').textContent='Yes! 3 × 100 + 1 = 301. You didn\'t count a single stick.'}else $('#r').textContent=v==400?'That counts 4 sticks per square, but neighbours share a side.':'Not quite. How many sticks does each new square add? And how many to start?'};
+  frame=(t)=>{const n=+$('#sn').value;$('#snv').textContent=n;paper(x);sticksRow(x,n,show,40,70);
+   chip(x,show?`1 + ${n} × 3 = ${3*n+1}`:`${n} square${n>1?'s':''}: ${3*n+1} sticks`,320,300,24,show?'#e9f0ff':'#fff');if(show)txt(x,'1 red stick to start, then 3 for every square',320,250,16,INK)}},
+ why:'Each new square shares one side with the last, so it adds <b>3</b> sticks. Start with 1 stick, then add 3 for every square: <b>sticks = 3 × n + 1</b>, where <b>n</b> is the number of squares. The letter n stands for any number. The rule works for every row: 100 squares need 301 sticks, a million need 3,000,001. Finding one rule from lots of examples is called <b>generalising</b>.',
+ home:'Make a row of triangles with matchsticks or toothpicks. Find a rule for the number of sticks, then predict 50 triangles before checking.',
+ det:{q:'A row of triangles: 1 triangle needs 3 sticks, and each extra triangle adds 2. How many sticks for 50 triangles?',opts:['101','150','100'],a:0,why:'1 stick to start, then 2 per triangle: 2 × 50 + 1 = 101.'}};
+
+/* ---------- 2. Function machines ---------- */
+const MACH=[{f:n=>n+7,o:['add 7','times 7','add 5'],a:0},{f:n=>3*n,o:['times 3','add 3','times 2'],a:0},{f:n=>2*n+1,o:['double, then add 1','add 1, then double','times 3'],a:0},{f:n=>n*n,o:['times itself','double','add 10'],a:0},{f:n=>10-n,o:['take it away from 10','take away 10','times 10'],a:0}];
+const M_mach={id:'machines',title:'Secret rule machines',tag:'Spot the rule',
+ intro:'Put a number in, get a number out. Work out each machine\'s secret rule in as few tries as you can.',
+ clip:{D:11,caps:[[0,'A number goes in…'],[2.4,'…and a different number comes out.'],[4.8,'2 becomes 7. 5 becomes 13. 10 becomes 23.'],[7.6,'Same input, same output, every time. That\'s what makes it a rule.']],
+  draw(x,t){paper(x);box(x,230,110,180,130,20,PUR,INK,3);txt(x,'?',320,200,60,'#fff');const ins=[2,5,10],k=Math.min(2,Math.floor(t/3.6)),p=(t%3.6)/3.6;const v=ins[k];
+   if(p<.45)chip(x,String(v),lerp(60,220,p/.45),175,24);else if(p>.55)chip(x,String(2*v+3),lerp(420,580,(p-.55)/.45),175,24,'#fff3c4');
+   for(let i=0;i<k;i++)txt(x,`${ins[i]} → ${2*ins[i]+3}`,80+i*120,320,20)}},
+ predict:{q:'A machine turns 1 into 5, 2 into 7, and 3 into 9. What does 10 become?',opts:['23','25','19'],a:0},
+ mission:'Feed numbers into each machine. When you think you know the rule, pick it. Try to crack each machine with only two or three inputs.',
+ sim(st){st.innerHTML='';const {x}=mk(st,300);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><label for="min">Input</label>${num('min',2)}<button type="button" id="mgo">Put it in</button></div><p style="margin:10px 0 4px;font-weight:800">What is the rule?</p><div class="ctl" id="mopt"></div><p class="read" id="r"></p>`);
+  let mi=0,hist=[],anim=null,solved=0;const setup=()=>{hist=[];const M=MACH[mi];$('#mopt').innerHTML=perm(M.o.length,'m'+mi).map(i=>`<button type="button" data-mo="${i}">${M.o[i]}</button>`).join('');$('#r').textContent=`Machine ${mi+1} of ${MACH.length}.`};setup();
+  $('#mgo').onclick=()=>{const v=Math.round(+$('#min').value);if(!isFinite(v))return;anim={v,o:MACH[mi].f(v),t:0}};
+  $('#mopt').onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;const M=MACH[mi];if(+b.dataset.mo==M.a){burst();solved++;const used=hist.length;$('#r').textContent=`Cracked with ${used} input${used==1?'':'s'}!`+(mi<MACH.length-1?' Next machine…':' All machines cracked!');if(mi<MACH.length-1)later(()=>{mi++;setup()},1400)}else $('#r').textContent='That rule doesn\'t match all your results. Check them again, or try another input.'};
+  frame=(t,dt=1/60)=>{paper(x);box(x,230,60,180,120,20,PUR,INK,3);txt(x,`Machine ${mi+1}`,320,100,20,'#fff');txt(x,'?',320,160,44,'#fff');
+   if(anim){anim.t+=dt;const p=anim.t;if(p<.6)chip(x,String(anim.v),lerp(60,220,p/.6),130,22);else if(p<.9){}else if(p<1.5)chip(x,String(anim.o),lerp(420,580,(p-.9)/.6),130,22,'#fff3c4');else{hist.push([anim.v,anim.o]);anim=null}}
+   txt(x,'In',60,230,16,INK);txt(x,'Out',60,262,16,INK);hist.slice(-8).forEach(([a,b],i)=>{txt(x,String(a),130+i*62,230,18,INK);txt(x,String(b),130+i*62,262,18,RED)})}},
+ why:'A <b>function</b> is a rule that gives exactly one output for each input. To find a hidden rule, mathematicians choose <b>clever inputs</b>: 0 shows what gets added, 1 and 2 show how fast it grows, and a big number like 10 makes the pattern obvious. Then they <b>test</b> their guess on a new input before trusting it. Writing the rule with a letter, like <b>2n + 1</b>, describes every input at once.',
+ home:'Play "guess my rule" with a friend or family member. One person invents a rule, the other gives inputs. Who can crack it in the fewest tries?',
+ det:{q:'A machine gives 0 → 1, 1 → 2, 2 → 5, 3 → 10. What is the rule?',opts:['Times itself, then add 1','Add 1','Times 3, then add 1'],a:0,why:'0×0+1=1, 1×1+1=2, 2×2+1=5, 3×3+1=10. "Add 1" fits the first two clues only, which is why you need several clues.'}};
+
+/* ---------- 3. Triangle numbers ---------- */
+const M_tri={id:'triangles',title:'Triangle numbers',tag:'Spot the rule',
+ intro:'Dots stacked in triangles: 1, 3, 6, 10… How many dots in a triangle with 100 rows?',
+ clip:{D:12,caps:[[0,'Triangles of dots: 1, 3, 6, 10…'],[3,'Here\'s a triangle with 4 rows.'],[5.4,'Make a copy, flip it, and push them together.'],[8.4,'A rectangle! 4 by 5 = 20 dots. So one triangle is half: 10.']],
+  draw(x,t){paper(x);const n=t<3?Math.min(4,1+Math.floor(t)):4,S=36,ox=220,oy=80;for(let r=0;r<n;r++)for(let c=0;c<=r;c++)circ(x,ox+c*S,oy+r*S,12,BLU,INK,2);
+   if(t>5.4){const p=ease(ph(t,5.4,8));for(let r=0;r<4;r++)for(let c=r+1;c<=4;c++)circ(x,ox+c*S+lerp(200,0,p),oy+r*S,12,ORA,INK,2)}if(t>8.4)chip(x,'4 × 5 ÷ 2 = 10',320,300,22,'#fff3c4')}},
+ predict:{q:'How many dots in a triangle with 10 rows?',opts:['55','100','50'],a:0},
+ mission:'Change the number of rows. Add the flipped copy to see the rectangle, and use it to work out the dots without counting.',
+ sim(st){st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><label for="tn">Rows</label><input type="range" id="tn" min="1" max="12" value="4"><b id="tnv"></b></div><div class="ctl"><button type="button" id="tcp">Add a flipped copy</button></div><div class="ctl"><label for="t100">Dots in 100 rows?</label>${num('t100','',110)}<button type="button" id="tchk">Check</button></div><p class="read" id="r"></p>`);
+  let cp=false;$('#tcp').onclick=()=>{cp=!cp;$('#tcp').classList.toggle('on',cp)};
+  $('#tchk').onclick=()=>{const v=+$('#t100').value;$('#r').textContent=v==5050?'Yes! 100 × 101 ÷ 2 = 5050.':v==10100?'That\'s the whole rectangle. You need half of it.':'Not yet. The rectangle is 100 by 101. How much of it is one triangle?';if(v==5050)burst()};
+  frame=(t)=>{const n=+$('#tn').value;$('#tnv').textContent=n;paper(x);const S=Math.min(26,270/(n+1)),ox=320-(n+1)*S/2,oy=30;
+   for(let r=0;r<n;r++)for(let c=0;c<=r;c++)circ(x,ox+c*S,oy+r*S,S*.36,BLU);if(cp)for(let r=0;r<n;r++)for(let c=r+1;c<=n;c++)circ(x,ox+c*S,oy+r*S,S*.36,ORA);
+   const T=n*(n+1)/2;chip(x,cp?`${n} × ${n+1} = ${n*(n+1)}, so one triangle = ${T}`:`1 + 2 + … + ${n} = ${T}`,320,335,20)}},
+ why:'A triangle with <b>n</b> rows has 1 + 2 + 3 + … + n dots. Two copies fit together into a rectangle <b>n</b> wide and <b>n + 1</b> tall, so one triangle is <b>n × (n + 1) ÷ 2</b>. This works for every n, so the picture is a <b>proof</b>. A famous story says young Carl Friedrich Gauss used the same idea at school to add 1 to 100 in moments: 50 pairs that each make 101.',
+ home:'Stack paper cups in a pyramid. If the bottom row has 8 cups, how many cups altogether? Use the rule first, then build it to check.',
+ det:{q:'What is 1 + 2 + 3 + … + 100?',opts:['5050','10,000','5000'],a:0,why:'100 × 101 ÷ 2 = 5050. Or pair them: 1+100, 2+99, … gives 50 pairs of 101.'}};
+
+/* ---------- 4. Think of a number ---------- */
+const TK=[['Think of a number',n=>n,[1,0]],['Double it',n=>2*n,[2,0]],['Add 10',n=>2*n+10,[2,10]],['Halve it',n=>n+5,[1,5]],['Take away the number you started with',n=>5,[0,5]]];
+function cup(x,X,Y,c=PUR){x.fillStyle=c;x.beginPath();x.moveTo(X-16,Y-20);x.lineTo(X+16,Y-20);x.lineTo(X+11,Y+18);x.lineTo(X-11,Y+18);x.closePath();x.fill();x.strokeStyle=INK;x.lineWidth=2.5;x.stroke()}
+function cupsRow(x,c,k,Y,hide,n){const w=c*44+k*30,ox=320-w/2;for(let i=0;i<c;i++){cup(x,ox+22+i*44,Y);if(!hide)txt(x,String(n),ox+22+i*44,Y+6,16,'#fff')}for(let i=0;i<k;i++)circ(x,ox+c*44+15+i*30,Y,11,YEL,INK,2)}
+const M_think={id:'thinknumber',title:'Think of a number',tag:'Letters for numbers',
+ intro:'Pick any number, follow the steps, and you always get 5. Here\'s how the trick works.',
+ clip:{D:12,caps:[[0,'Think of a number. Hide it in a cup.'],[2.4,'Double it: two cups.'],[4.8,'Add 10: ten counters.'],[7.2,'Halve it: one cup and five counters.'],[9.6,'Take away your number: the cup goes. Always 5!']],
+  draw(x,t){paper(x);const k=Math.min(4,Math.floor(t/2.4));const [c,d]=TK[k][2];cupsRow(x,c,d,180,true,0);txt(x,TK[k][0],320,80,22)}},
+ predict:{q:'Try it with 7: double it, add 10, halve it, take away 7. What do you get?',opts:['5','7','10'],a:0},
+ mission:'Pick any number and step through the trick. Then hide the number in the cup: can you see why the answer is always 5?',
+ sim(st){st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><label for="kn">Your number</label><input type="range" id="kn" min="1" max="50" value="7"><b id="knv"></b></div><div class="ctl"><button type="button" id="kb">◀ Back</button><button type="button" id="kf">Next step ▶</button><button type="button" id="kh">Hide the number</button></div><p class="read" id="r"></p>`);
+  let k=0,hide=false;$('#kb').onclick=()=>k=Math.max(0,k-1);$('#kf').onclick=()=>{k=Math.min(4,k+1);if(k==4)burst()};$('#kh').onclick=()=>{hide=!hide;$('#kh').classList.toggle('on',hide)};
+  frame=(t)=>{const n=+$('#kn').value;$('#knv').textContent=n;paper(x);const [c,d]=TK[k][2];txt(x,`Step ${k+1}: ${TK[k][0]}`,320,50,20);cupsRow(x,c,d,170,hide,n);
+   const alg=['n','2n','2n + 10','n + 5','5'][k];chip(x,hide?`In letters: ${alg}`:`With ${n}: ${TK[k][1](n)}`,320,290,22,hide?'#e9f0ff':'#fff');
+   $('#r').textContent=k==4?(hide?'The cup cancels out, so the answer doesn\'t depend on your number at all.':'5 again! Try a different number.'):''}},
+ why:'The cup stands for <b>any number</b>, so we can do the trick without knowing what\'s inside. Double it: <b>2 cups</b>. Add 10: 2 cups and 10 counters. Halve it: <b>1 cup and 5 counters</b>. Take away your number: the cup disappears and <b>5</b> is left. In algebra a letter does the cup\'s job: n → 2n → 2n + 10 → n + 5 → 5. Showing the trick works with a cup proves it works for <b>every</b> number at once.',
+ home:'Invent your own trick: times 3, add 6, divide by 3, take away your number. What always comes out? Check with cups, then test it on someone.',
+ det:{q:'Think of a number, add 4, double it, take away 8, halve it. What do you get?',opts:['The number you started with','Always 4','Always 0'],a:0,why:'n → n + 4 → 2n + 8 → 2n → n. The trick hands your number back.'}};
+
+/* ---------- 5. Shape puzzles ---------- */
+const SHP={t:['▲','#ff9b4a'],c:['●','#3d7bf0'],s:['■','#21a35a']};
+const SPZ=[{rows:[['tt c',10],['t c',7]],ans:{t:3,c:4}},{rows:[['cc s',16],['c s',10]],ans:{c:6,s:4}},{rows:[['ttt',12],['t c',10],['c s',11]],ans:{t:4,c:6,s:5}}];
+const M_shapes={id:'shapes',title:'Shape puzzles',tag:'Letters for numbers',
+ intro:'Each shape stands for a number. Compare the rows to work out what each one is.',
+ clip:{D:12,caps:[[0,'Two triangles and a circle make 10.'],[3,'One triangle and a circle make 7.'],[6,'The top row has just one extra triangle…'],[9,'…and 3 more. So a triangle is 3, and a circle is 4.']],
+  draw(x,t){paper(x);const r=(s,Y,v,hl)=>{let X=150;for(const ch of s){if(ch==' ')continue;const [g,c]=SHP[ch];txt(x,g,X,Y,44,c);X+=56}txt(x,'= '+v,X+30,Y-4,30,INK);if(hl)box(x,140,Y-46,60,58,10,null,RED,3)};r('ttc',140,10,t>6);if(t>3)r('tc',240,7,false);if(t>9)chip(x,'▲ = 3,  ● = 4',320,320,24,'#fff3c4')}},
+ predict:{q:'Two triangles and a circle make 10. One triangle and a circle make 7. What is one triangle?',opts:['3','5','4'],a:0},
+ mission:'Work out what each shape is worth. Set your guesses and watch the rows: each one turns green when it adds up. Try to reason it out instead of guessing.',
+ sim(st){st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl" id="spv"></div><div class="ctl"><button type="button" id="spn">Next puzzle</button></div><p class="read" id="r"></p>`);
+  let pi=0,val={};const setup=()=>{const P=SPZ[pi];val={};Object.keys(P.ans).forEach(k=>val[k]=1);$('#spv').innerHTML=Object.keys(P.ans).map(k=>`<label style="color:${SHP[k][1]};font-size:26px">${SHP[k][0]}</label>${num('sv'+k,1,70)}`).join('');Object.keys(P.ans).forEach(k=>$('#sv'+k).oninput=e=>{val[k]=+e.target.value||0});$('#r').textContent=`Puzzle ${pi+1} of ${SPZ.length}.`};setup();
+  $('#spn').onclick=()=>{pi=(pi+1)%SPZ.length;setup()};let won=-1;
+  frame=(t)=>{const P=SPZ[pi];paper(x);let all=true;P.rows.forEach(([s,v],i)=>{const Y=80+i*96;let X=110,sum=0;for(const ch of s){if(ch==' ')continue;const [g,c]=SHP[ch];txt(x,g,X,Y,44,c);sum+=val[ch]||0;X+=56}const ok=sum==v;if(!ok)all=false;txt(x,'= '+v,X+30,Y-4,30,INK);chip(x,`your total: ${sum}`,540,Y-14,16,ok?'#d8f5e3':'#ffe3e3')});
+   if(all&&won!=pi){won=pi;burst();$('#r').textContent='Every row adds up! '+(pi<SPZ.length-1?'Try the next puzzle.':'All puzzles solved.')}if(!all&&won==pi)won=-1}},
+ why:'Each shape is a mystery number, exactly like a letter in algebra: two triangles and a circle making 10 is <b>2t + c = 10</b>. The key move is <b>comparing</b>: the top row is the bottom row plus one extra triangle, and it is 3 more, so <b>t = 3</b>. Then put that back in: 3 + c = 7, so <b>c = 4</b>. Mathematicians call these <b>simultaneous equations</b>.',
+ home:'Make up a shape puzzle for someone at home: choose secret values first, then write rows that give just enough clues. Can they solve it without guessing?',
+ det:{q:'★ + ★ = ♥. ♥ + ★ = 12. What is ★?',opts:['4','6','3'],a:0,why:'Swap ♥ for ★ + ★: then ★ + ★ + ★ = 12, so ★ = 4 and ♥ = 8.'}};
+
+/* ---------- 6. Always, sometimes, never ---------- */
+const ASN=[['n + n = 2 × n',n=>[n+n,2*n],'eq','Always','Adding a number to itself is doubling it, for every number.'],['n × n = 2 × n',n=>[n*n,2*n],'eq','Sometimes','True for 0 and 2, false for everything else.'],['n + 1 = n',n=>[n+1,n],'eq','Never','Adding 1 always makes it bigger.'],['(n + 3) × 2 = 2 × n + 6',n=>[(n+3)*2,2*n+6],'eq','Always','Two lots of (n + 3) are two n\'s and two 3\'s.'],['n × n is bigger than n',n=>[n*n,n],'gt','Sometimes','False for 0 and 1, true from 2 upwards.'],['n + 5 is bigger than n',n=>[n+5,n],'gt','Always','Adding 5 always makes it bigger.']];
+const M_asn={id:'always',title:'Always, sometimes or never?',tag:'Letters for numbers',
+ intro:'Is a statement true for every number, some numbers, or none? Test it, then find a reason.',
+ clip:{D:11,caps:[[0,'Claim: a number times itself is bigger than the number.'],[3,'Try 5: 25 is bigger than 5. True.'],[5.6,'Try 1: 1 is not bigger than 1. False!'],[8.2,'So the answer is: sometimes.']],
+  draw(x,t){paper(x);chip(x,'n × n is bigger than n',320,60,24);if(t>3){chip(x,'n = 5:  25 > 5  ✓',320,150,22,'#d8f5e3')}if(t>5.6)chip(x,'n = 1:  1 > 1  ✗',320,230,22,'#ffe3e3');if(t>8.2)chip(x,'SOMETIMES',320,315,26,'#fff3c4')}},
+ predict:{q:'"n × n is bigger than n." Always, sometimes or never true?',opts:['Sometimes','Always','Never'],a:0},
+ mission:'Pick a claim. Test it with different numbers, including 0 and 1. Then decide: always, sometimes or never?',
+ sim(st){st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><label for="ac">Claim</label><select id="ac" class="num" style="width:auto">${ASN.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join('')}</select></div><div class="ctl"><label for="an">n</label><input type="range" id="an" min="0" max="20" value="3"><b id="anv"></b></div><div class="ctl">${['Always','Sometimes','Never'].map(w=>`<button type="button" data-aw="${w}">${w}</button>`).join('')}</div><p class="read" id="r"></p>`);
+  let seen={};$('#ac').onchange=()=>{seen={};$('#r').textContent=''};
+  st.addEventListener('click',e=>{const b=e.target.closest('[data-aw]');if(!b)return;const A=ASN[+$('#ac').value];if(b.dataset.aw==A[3]){burst();$('#r').textContent=`${A[3]}. ${A[4]}`}else $('#r').textContent='Not quite. Have you tried 0, 1 and 2?'});
+  frame=(t)=>{const A=ASN[+$('#ac').value],n=+$('#an').value;$('#anv').textContent=n;const [l,r]=A[1](n),ok=A[2]=='eq'?l==r:l>r;seen[n]=ok;paper(x);chip(x,A[0],320,50,22);
+   const mx=Math.max(l,r,1),W=440;box(x,120,100,W*l/mx,40,8,BLU,INK,2);box(x,120,160,W*r/mx,40,8,ORA,INK,2);txt(x,String(l),110,128,18,INK,'right');txt(x,String(r),110,188,18,INK,'right');
+   chip(x,`n = ${n}: ${ok?'true ✓':'false ✗'}`,320,250,22,ok?'#d8f5e3':'#ffe3e3');for(let i=0;i<=20;i++){const s=seen[i];circ(x,80+i*24,318,8,s===undefined?'#e4e9f6':s?GRN:RED)}txt(x,'numbers tested',320,350,13,INK)}},
+ why:'Testing examples is how mathematicians start. One <b>false</b> example proves a claim isn\'t "always" true. Finding both true and false examples proves it is <b>sometimes</b> true. But you can never prove "always" by testing, because there are infinitely many numbers. For that you need a <b>reason</b>, like a picture or algebra: two lots of (n + 3) are two n\'s and two 3\'s, so (n + 3) × 2 = 2n + 6 for <b>every</b> n. Always test the awkward numbers too: 0, 1, and big ones.',
+ home:'Write three claims of your own, like "a number plus 10 is even". Give them to someone to sort into always, sometimes or never, with a reason.',
+ det:{q:'"If you add two odd numbers, the answer is odd." Always, sometimes or never?',opts:['Never','Always','Sometimes'],a:0,why:'The two leftover ones pair up, so odd + odd is always even. The claim is never true.'}};
+
+/* ---------- 7. Dots and lines (Euler paths) ---------- */
+const GR=[{n:'House',v:[[200,280],[440,280],[440,140],[200,140],[320,50]],e:[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3],[3,4],[2,4]]},
+ {n:'Star',v:[[320,40],[430,320],[140,140],[500,140],[210,320]],e:[[0,1],[1,2],[2,3],[3,4],[4,0]]},
+ {n:'Box with an X',v:[[200,60],[440,60],[440,300],[200,300]],e:[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]]},
+ {n:'Bridges of Königsberg',v:[[320,50],[320,310],[180,180],[500,180]],e:[[0,2,-40],[0,2,40],[1,2,40],[1,2,-40],[0,3,0],[1,3,0],[2,3,0]]}];
+const M_bridge={id:'bridges',title:'The bridge puzzle',tag:'Same idea in disguise',
+ intro:'In 1736, people in the city of Königsberg wondered: can you walk over all seven bridges, crossing each exactly once? Leonhard Euler worked out the answer.',
+ clip:{D:12,caps:[[0,'A city on a river, with two islands and seven bridges.'],[3,'Euler realised the shape of the land doesn\'t matter.'],[5.6,'Each piece of land becomes a dot. Each bridge becomes a line.'],[8.6,'Now it\'s a simpler puzzle: draw it without lifting your pen or going over a line twice.']],
+  draw(x,t){paper(x);const G=GR[3],p=ph(t,3,7);if(p<1){x.globalAlpha=1-p;x.fillStyle='#5cc96b';x.fillRect(0,0,640,110);x.fillRect(0,250,640,110);x.fillStyle='#5ec8f2';x.fillRect(0,110,640,140);x.fillStyle='#5cc96b';x.beginPath();x.ellipse(180,180,80,40,0,0,7);x.fill();x.beginPath();x.ellipse(520,180,90,45,0,0,7);x.fill();x.globalAlpha=1}
+   G.e.forEach(([a,b,c])=>{const A=G.v[a],B=G.v[b];x.strokeStyle=INK;x.lineWidth=4;x.beginPath();x.moveTo(...A);x.quadraticCurveTo((A[0]+B[0])/2+(c||0),(A[1]+B[1])/2,...B);x.stroke()});if(t>5.6)G.v.forEach(v=>circ(x,...v,14,RED,INK,2))}},
+ predict:{q:'Can you draw a square with both diagonals (an X in a box) without lifting your pen or going over a line twice?',opts:['No, it\'s impossible','Yes, easily','Only if you start in the middle'],a:0},
+ mission:'Click dots to travel along lines. Use every line exactly once. Which drawings are possible? Turn on "count lines" to find the secret rule.',
+ sim(st){st.innerHTML='';const {x,c}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl">${GR.map((g,i)=>`<button type="button" data-g="${i}" class="${i?'':'on'}">${g.n}</button>`).join('')}</div><div class="ctl"><button type="button" id="bre">Start again</button><button type="button" id="bdeg">Count lines at each dot</button></div><p class="read" id="r"></p>`);
+  let gi=0,at=-1,used=[],deg=false;const reset=()=>{at=-1;used=[];$('#r').textContent='Click any dot to start.'};reset();
+  st.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gi=+b.dataset.g;st.querySelectorAll('[data-g]').forEach(z=>z.classList.toggle('on',z==b));reset()}});
+  $('#bre').onclick=reset;$('#bdeg').onclick=()=>{deg=!deg;$('#bdeg').classList.toggle('on',deg)};
+  c.addEventListener('click',e=>{const R=c.getBoundingClientRect(),X=(e.clientX-R.left)*640/R.width,Y=(e.clientY-R.top)*640/R.width,G=GR[gi];const v=G.v.findIndex(p=>Math.hypot(p[0]-X,p[1]-Y)<28);if(v<0)return;
+   if(at<0){at=v;$('#r').textContent='Now click a dot joined to this one.';return}const ei=G.e.findIndex((ed,i)=>!used.includes(i)&&((ed[0]==at&&ed[1]==v)||(ed[1]==at&&ed[0]==v)));if(ei<0){$('#r').textContent='No unused line between those dots.';return}used.push(ei);at=v;
+   const left=G.e.length-used.length;if(!left){burst();$('#r').textContent='Done! Every line used exactly once.'}else if(!G.e.some((ed,i)=>!used.includes(i)&&(ed[0]==at||ed[1]==at)))$('#r').textContent=`Stuck, with ${left} line${left>1?'s':''} left. Start again, maybe from a different dot.`;else $('#r').textContent=`${left} line${left>1?'s':''} left.`});
+  frame=(t)=>{const G=GR[gi];paper(x);G.e.forEach(([a,b,cv],i)=>{const A=G.v[a],B=G.v[b],u=used.includes(i);x.strokeStyle=u?BLU:'#b9c0d4';x.lineWidth=u?7:5;x.beginPath();x.moveTo(...A);x.quadraticCurveTo((A[0]+B[0])/2+(cv||0),(A[1]+B[1])/2,...B);x.stroke()});
+   G.v.forEach((p,i)=>{const d=G.e.filter(e=>e[0]==i||e[1]==i).length;circ(x,...p,i==at?20:16,i==at?YEL:(deg&&d%2?RED:'#fff'),INK,3);if(deg)txt(x,String(d),p[0],p[1]+7,18,INK)});
+   if(deg){const odd=G.v.filter((p,i)=>G.e.filter(e=>e[0]==i||e[1]==i).length%2).length;chip(x,`Odd dots: ${odd}`,560,340,16,'#fff3c4')}}},
+ why:'Euler saw that only two things matter: the pieces of land (<b>dots</b>) and the bridges (<b>lines</b>). Distances and shapes don\'t. Then he spotted a rule. Every time you pass through a dot, you use one line in and one line out, so middle dots need an <b>even</b> number of lines. Only the start and finish can be <b>odd</b>. So a drawing is possible only if it has <b>0 or 2 odd dots</b>. Königsberg has 4 odd dots, so the walk is impossible. Stripping a problem down to just what matters is called <b>abstraction</b>. These dot-and-line pictures, called <b>graphs</b>, are now used for maps, the internet and friendships.',
+ home:'Draw five shapes of your own with dots and lines. Before trying to trace each one, count the odd dots and predict whether it\'s possible.',
+ det:{q:'A drawing has exactly 2 dots with an odd number of lines. Where must you start?',opts:['At one of the odd dots','At an even dot','Anywhere'],a:0,why:'You must start at one odd dot and finish at the other.'}};
+
+/* ---------- 8. Binary ---------- */
+const M_bin={id:'binary',title:'The on–off code',tag:'Same idea in disguise',
+ intro:'With just five light bulbs, each on or off, you can show every number from 0 to 31. Computers store numbers this way.',
+ clip:{D:12,caps:[[0,'Five bulbs, worth 16, 8, 4, 2 and 1.'],[3,'Turn some on and add their values.'],[6,'8 + 4 + 1 = 13. In on–off code: 01101.'],[9,'Every number has exactly one pattern. This is called binary.']],
+  draw(x,t){paper(x);const V=[16,8,4,2,1],on=t<3?[0,0,0,0,0]:t<6?[(t*2|0)%2,0,1,0,(t*3|0)%2]:[0,1,1,0,1];V.forEach((v,i)=>{const X=120+i*100;circ(x,X,140,34,on[i]?YEL:'#d8dbe4',INK,3);txt(x,String(v),X,210,22)});if(t>6)chip(x,'8 + 4 + 1 = 13   →   01101',320,300,22,'#fff3c4')}},
+ predict:{q:'Bulbs are worth 16, 8, 4, 2 and 1. Which bulbs make 10?',opts:['8 and 2','4, 4 and 2','16 and 6'],a:0},
+ mission:'Click bulbs to turn them on and off. Hit each target number. Is there ever more than one way?',
+ sim(st){st.innerHTML='';const {x,c}=mk(st,300);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><button type="button" id="bnx">New target</button><button type="button" id="bclr">All off</button></div><p class="read" id="r"></p>`);
+  const V=[16,8,4,2,1];let on=[0,0,0,0,0],tgt=13,hits=0;const T=[13,22,31,6,19,27,1,16];
+  $('#bnx').onclick=()=>{tgt=T[(T.indexOf(tgt)+1)%T.length];$('#r').textContent=''};$('#bclr').onclick=()=>on=[0,0,0,0,0];
+  c.addEventListener('click',e=>{const R=c.getBoundingClientRect(),X=(e.clientX-R.left)*640/R.width,Y=(e.clientY-R.top)*640/R.width;V.forEach((v,i)=>{if(Math.hypot(120+i*100-X,120-Y)<40){on[i]^=1;const s=on.reduce((a,b,k)=>a+b*V[k],0);if(s==tgt){burst();$('#r').textContent=`${tgt} = ${V.filter((v,k)=>on[k]).join(' + ')}. In binary: ${on.join('')}.`}}})});
+  frame=(t)=>{paper(x);const s=on.reduce((a,b,k)=>a+b*V[k],0);V.forEach((v,i)=>{const X=120+i*100;if(on[i])circ(x,X,120,48,'rgba(255,210,63,.35)');circ(x,X,120,34,on[i]?YEL:'#d8dbe4',INK,3);txt(x,String(v),X,190,22);txt(x,String(on[i]),X,226,20,on[i]?RED:'#8a90a6')});chip(x,`Target: ${tgt}`,140,276,20,'#fff3c4');chip(x,`Showing: ${s}`,460,276,20,s==tgt?'#d8f5e3':'#fff')}},
+ why:'Each bulb is worth double the one to its right: 1, 2, 4, 8, 16. Every whole number from 0 to 31 can be made in <b>exactly one way</b>. Writing 1 for on and 0 for off gives the number in <b>binary</b>: 13 is 01101. It\'s the same idea as our normal numbers, where each place is worth ten times the next, just using two instead of ten. <b>Place value</b> works with any base. Computers use binary because a switch is either on or off.',
+ home:'Count to 31 on one hand: each finger is a bulb (thumb = 1, pointer = 2, middle = 4, ring = 8, little = 16). Up means on.',
+ det:{q:'With 6 bulbs (32, 16, 8, 4, 2, 1), what is the biggest number you can show?',opts:['63','32','64'],a:0,why:'All on: 32 + 16 + 8 + 4 + 2 + 1 = 63, one less than the next bulb, 64.'}};
+
+/* ---------- 9. Map colouring ---------- */
+const MAPS=[{n:'Map 1',g:['AAABBBCC','AAABBBCC','DDEEEECC','DDEEEEFF','GGGGGGFF'],need:3},{n:'Map 2',g:['AABBBCCC','AXXXXXXC','EXXXXXXD','EXXXXXXD','EEEDDDDD'],need:4},{n:'Map 3',g:['AABBCCDD','AABBCCDD','EEFFGGHH','EEFFGGHH','IIIIJJJJ'],need:3}];
+function mapInfo(M,cw=80,ch=72){const ks=[...new Set(M.g.join(''))],adj=new Set();M.g.forEach((r,j)=>[...r].forEach((k,i)=>{[[1,0],[0,1]].forEach(([a,b])=>{const q=M.g[j+b]?.[i+a];if(q&&q!=k)adj.add([k,q].sort().join(''))})}));const cen={};ks.forEach(k=>{let sx=0,sy=0,n=0;M.g.forEach((r,j)=>[...r].forEach((q,i)=>{if(q==k){sx+=i;sy+=j;n++}}));cen[k]=[(sx/n+.5)*cw,(sy/n+.5)*ch]});return {ks,adj:[...adj],cen}}
+const PAL=['#fff','#ff9b4a','#3d7bf0','#21a35a','#ffd23f'];
+const M_map={id:'mapcolours',title:'Colouring maps',tag:'Same idea in disguise',
+ intro:'Colour a map so that countries sharing a border are different colours. What is the fewest colours you need?',
+ clip:{D:11,caps:[[0,'Neighbouring countries need different colours.'],[3,'Here, three colours are enough.'],[5.6,'Turn each country into a dot, and each border into a line.'],[8.4,'Now it\'s a dots-and-lines puzzle: joined dots must be different colours.']],
+  draw(x,t){paper(x);const M=MAPS[0],cw=80,ch=72,ox=0,oy=0,col={A:1,B:2,C:1,D:2,E:3,F:2,G:1};M.g.forEach((r,j)=>[...r].forEach((k,i)=>{x.fillStyle=t>3?PAL[col[k]]:'#fff';x.fillRect(ox+i*cw,oy+j*ch,cw,ch)}));x.strokeStyle=INK;x.lineWidth=3;M.g.forEach((r,j)=>[...r].forEach((k,i)=>{if(r[i+1]&&r[i+1]!=k){x.beginPath();x.moveTo((i+1)*cw,j*ch);x.lineTo((i+1)*cw,(j+1)*ch);x.stroke()}if(M.g[j+1]&&M.g[j+1][i]!=k){x.beginPath();x.moveTo(i*cw,(j+1)*ch);x.lineTo((i+1)*cw,(j+1)*ch);x.stroke()}}));if(t>5.6){x.fillStyle='rgba(255,255,255,.75)';x.fillRect(0,0,640,360);const I=mapInfo(M);I.adj.forEach(p=>{x.strokeStyle=INK;x.lineWidth=3;x.beginPath();x.moveTo(...I.cen[p[0]]);x.lineTo(...I.cen[p[1]]);x.stroke()});I.ks.forEach(k=>circ(x,...I.cen[k],16,PAL[col[k]],INK,3))}}},
+ predict:{q:'What\'s the fewest colours that can colour ANY flat map so no neighbours match?',opts:['4','3','There\'s no limit'],a:0},
+ mission:'Click a country to change its colour. Colour each map with as few colours as you can, with no neighbours matching. Then switch to dots and lines.',
+ sim(st){st.innerHTML='';const {x,c}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl">${MAPS.map((m,i)=>`<button type="button" data-mp="${i}" class="${i?'':'on'}">${m.n}</button>`).join('')}<button type="button" id="mgr">Show as dots and lines</button><button type="button" id="mcl">Clear</button></div><p class="read" id="r"></p>`);
+  let mi=0,col={},gr=false;const cw=80,ch=72;
+  const info=()=>mapInfo(MAPS[mi]);
+  const check=()=>{const I=info();const clash=I.adj.filter(p=>col[p[0]]&&col[p[0]]==col[p[1]]).length,all=I.ks.every(k=>col[k]),used=new Set(I.ks.map(k=>col[k]).filter(Boolean)).size;
+   if(all&&!clash){if(used<=MAPS[mi].need){burst();$('#r').textContent=`Perfect: ${used} colours, no clashes. That\'s the fewest possible for this map.`}else $('#r').textContent=`No clashes, using ${used} colours. Can you do it with fewer?`}else $('#r').textContent=clash?`${clash} border${clash>1?'s':''} where neighbours match.`:`${used} colour${used==1?'':'s'} used so far.`};
+  st.addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b){mi=+b.dataset.mp;col={};st.querySelectorAll('[data-mp]').forEach(z=>z.classList.toggle('on',z==b));$('#r').textContent=''}});
+  $('#mgr').onclick=()=>{gr=!gr;$('#mgr').classList.toggle('on',gr)};$('#mcl').onclick=()=>{col={};$('#r').textContent=''};
+  c.addEventListener('click',e=>{const R=c.getBoundingClientRect(),X=(e.clientX-R.left)*640/R.width,Y=(e.clientY-R.top)*640/R.width,i=Math.floor(X/cw),j=Math.floor(Y/ch),k=MAPS[mi].g[j]?.[i];if(!k)return;col[k]=((col[k]||0)%4)+1;check()});
+  frame=(t)=>{const M=MAPS[mi],I=info();paper(x);M.g.forEach((r,j)=>[...r].forEach((k,i)=>{x.fillStyle=gr?'#fbfcff':PAL[col[k]||0];x.fillRect(i*cw,j*ch,cw,ch)}));
+   x.strokeStyle=INK;x.lineWidth=gr?1:3;M.g.forEach((r,j)=>[...r].forEach((k,i)=>{if(M.g[j][i+1]&&M.g[j][i+1]!=k){x.beginPath();x.moveTo((i+1)*cw,j*ch);x.lineTo((i+1)*cw,(j+1)*ch);x.stroke()}if(M.g[j+1]&&M.g[j+1][i]!=k){x.beginPath();x.moveTo(i*cw,(j+1)*ch);x.lineTo((i+1)*cw,(j+1)*ch);x.stroke()}}));
+   if(gr){I.adj.forEach(p=>{const A=I.cen[p[0]],B=I.cen[p[1]],bad=col[p[0]]&&col[p[0]]==col[p[1]];x.strokeStyle=bad?RED:INK;x.lineWidth=bad?5:3;x.beginPath();x.moveTo(...A);x.lineTo(...B);x.stroke()});I.ks.forEach(k=>circ(x,...I.cen[k],16,PAL[col[k]||0],INK,3))}}},
+ why:'Colouring a map is really a <b>dots-and-lines</b> puzzle: each country is a dot, each shared border is a line, and joined dots need different colours. The shapes and sizes don\'t matter, only who touches whom. Map 2 needs 4 colours: the middle country touches a ring of 5, and an odd ring can\'t be coloured with just 2. In 1852 Francis Guthrie guessed that <b>4 colours are always enough</b> for any flat map. It took until <b>1976</b> to prove, and Kenneth Appel and Wolfgang Haken needed a computer to check over a thousand cases: one of the first big proofs done with a computer.',
+ home:'Draw your own map with at least 8 countries. Colour it with as few colours as you can. Then try to design a map that truly needs 4.',
+ det:{q:'A country is surrounded by a ring of 4 neighbours, each touching the next. How many colours are needed?',opts:['3','4','5'],a:0,why:'A ring of 4 (an even ring) can alternate 2 colours, and the middle takes a 3rd. An odd ring would force a 4th.'}};
+
+/* ---------- 10. Odd and even proofs ---------- */
+function pairsPic(x,n,X,Y,c,S=22){const cols=Math.ceil(n/2);for(let i=0;i<n;i++){const col=Math.floor(i/2),row=i%2;circ(x,X+col*S,Y+row*S,S*.38,c,INK,1.5)}return cols*S}
+const M_odd={id:'oddeven',title:'Proof with pictures',tag:'Proof: always true',
+ intro:'Is odd + odd always even? Checking examples isn\'t enough. A picture can show it for every number.',
+ clip:{D:12,caps:[[0,'An even number of dots makes neat pairs.'],[3,'An odd number has one left over.'],[6,'Put two odd numbers together…'],[9,'…and the two leftovers make a pair. Always even!']],
+  draw(x,t){paper(x);if(t<3)pairsPic(x,8,240,150,BLU,30);else if(t<6)pairsPic(x,7,240,150,ORA,30);else{const p=ease(ph(t,6,9));pairsPic(x,7,120,150,ORA,30);pairsPic(x,5,lerp(420,240+120,p),150,PUR,30);if(t>9)box(x,lerp(0,0,0)+213,128,40,72,12,null,RED,3)}}},
+ predict:{q:'Odd + odd = ?',opts:['Always even','Always odd','Sometimes odd, sometimes even'],a:0},
+ mission:'Pick two numbers and watch their dots pair up. Then hide the numbers: does the picture still prove it?',
+ sim(st){st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><label for="oa">First</label><input type="range" id="oa" min="1" max="15" value="7"><b id="oav"></b></div><div class="ctl"><label for="ob">Second</label><input type="range" id="ob" min="1" max="15" value="5"><b id="obv"></b></div><div class="ctl"><button type="button" id="ohd">Hide the numbers</button></div><p class="read" id="r"></p>`);
+  let hd=false;$('#ohd').onclick=()=>{hd=!hd;$('#ohd').classList.toggle('on',hd)};
+  frame=(t)=>{const a=+$('#oa').value,b=+$('#ob').value;$('#oav').textContent=a;$('#obv').textContent=b;paper(x);const pa=a%2?'odd':'even',pb=b%2?'odd':'even';
+   if(hd){const bar=(X,odd,c)=>{box(x,X,120,120,44,6,c,INK,2);txt(x,'pairs…',X+60,148,16,'#fff');if(odd)circ(x,X+136,130,10,c,INK,2)};bar(90,a%2,ORA);bar(350,b%2,PUR);txt(x,`${pa} + ${pb}`,320,240,24);chip(x,(a%2&&b%2)?'two leftovers → one more pair → EVEN, for any odd numbers':`${(a+b)%2?'odd':'even'} — true for any ${pa} and ${pb} numbers`,320,310,15,'#fff3c4')}
+   else{const w=pairsPic(x,a,60,110,ORA);pairsPic(x,b,60+w+40,110,PUR);chip(x,`${a} + ${b} = ${a+b}, which is ${(a+b)%2?'odd':'even'}`,320,250,22,(a+b)%2?'#ffe3e3':'#d8f5e3')}
+   $('#r').textContent=`${pa} + ${pb} = ${(a+b)%2?'odd':'even'}`}},
+ why:'An <b>even</b> number is any number that splits into pairs. An <b>odd</b> number is pairs plus <b>one</b> left over. When you add two odd numbers, the two leftovers join into one more pair, so the total is always even. The picture doesn\'t depend on which odd numbers you chose, so it works for <b>all</b> of them: that\'s a <b>proof</b>. In algebra: odd numbers look like 2a + 1 and 2b + 1, and their sum is 2a + 2b + 2 = 2(a + b + 1), which is even.',
+ home:'Use the pairs picture to prove: even + even is always even, and odd + even is always odd. Then try odd × odd.',
+ det:{q:'Is the sum of three odd numbers odd or even?',opts:['Always odd','Always even','It depends'],a:0,why:'Two of the leftovers pair up, but the third is left over. So it\'s always odd.'}};
+
+/* ---------- 11. Invariants: domino tiling ---------- */
+const M_dom={id:'dominoes',title:'What never changes',tag:'Proof: always true',
+ intro:'Cut two opposite corners off a chessboard. Can dominoes cover the rest? Counting colours gives the answer.',
+ clip:{D:12,caps:[[0,'A domino covers two squares next to each other.'],[3,'Remove two opposite corners of a chessboard.'],[6,'Every domino always covers one black and one white square.'],[9,'But the corners were both white. There are 2 more black squares than white. It can never work!']],
+  draw(x,t){paper(x);const S=36,ox=176,oy=36;for(let j=0;j<8;j++)for(let i=0;i<8;i++){if(t>3&&((i==0&&j==0)||(i==7&&j==7)))continue;x.fillStyle=(i+j)%2?'#2b2f45':'#f4f4f4';x.fillRect(ox+i*S,oy+j*S,S,S)}if(t<6)box(x,ox+S*2+4,oy+S*3+4,S*2-8,S-8,8,'rgba(255,155,74,.85)',INK,2);if(t>6){box(x,ox+S*4+4,oy+S*1+4,S-8,S*2-8,8,'rgba(255,155,74,.85)',INK,2)}if(t>9)chip(x,'32 black, 30 white',320,340,18,'#fff3c4')}},
+ predict:{q:'Cut two opposite corners off a chessboard. Can 31 dominoes cover the remaining 62 squares?',opts:['No, never','Yes, with the right pattern','Only on a bigger board'],a:0},
+ mission:'Click two neighbouring squares to place a domino. Try to cover the board. Watch the black and white counts. Then try the other board.',
+ sim(st){st.innerHTML='';const {x,c}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><button type="button" data-bd="0" class="on">Opposite corners removed</button><button type="button" data-bd="1">Two top corners removed</button><button type="button" id="dclr">Clear</button></div><p class="read" id="r"></p>`);
+  const N=6,S=52,ox=164,oy=24;let bd=0,sel=null,dom=[];const holes=()=>bd?[[0,0],[N-1,0]]:[[0,0],[N-1,N-1]];const isHole=(i,j)=>holes().some(h=>h[0]==i&&h[1]==j);const cov=(i,j)=>dom.some(d=>(d[0]==i&&d[1]==j)||(d[2]==i&&d[3]==j));
+  const stat=()=>{let b=0,w=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++)if(!isHole(i,j)&&!cov(i,j))(i+j)%2?b++:w++;return [b,w]};
+  st.addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(b){bd=+b.dataset.bd;dom=[];sel=null;st.querySelectorAll('[data-bd]').forEach(z=>z.classList.toggle('on',z==b));$('#r').textContent=''}});$('#dclr').onclick=()=>{dom=[];sel=null};
+  c.addEventListener('click',e=>{const R=c.getBoundingClientRect(),X=(e.clientX-R.left)*640/R.width,Y=(e.clientY-R.top)*640/R.width,i=Math.floor((X-ox)/S),j=Math.floor((Y-oy)/S);if(i<0||j<0||i>=N||j>=N||isHole(i,j))return;
+   const k=dom.findIndex(d=>(d[0]==i&&d[1]==j)||(d[2]==i&&d[3]==j));if(k>=0){dom.splice(k,1);return}if(!sel){sel=[i,j];return}if(Math.abs(sel[0]-i)+Math.abs(sel[1]-j)==1){dom.push([...sel,i,j]);sel=null;const [bl,wh]=stat();if(bl+wh==0){burst();$('#r').textContent='Covered! This board has equal black and white squares.'}else if(bl+wh==2&&bl!=wh)$('#r').textContent=`Two ${bl?'black':'white'} squares left, not touching. A domino needs one of each colour.`}else sel=[i,j]});
+  frame=(t)=>{paper(x);for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(isHole(i,j))continue;x.fillStyle=(i+j)%2?'#2b2f45':'#f4f4f4';x.fillRect(ox+i*S,oy+j*S,S,S);x.strokeStyle='#c8cde0';x.strokeRect(ox+i*S,oy+j*S,S,S)}
+   dom.forEach(([a,b,c2,d])=>box(x,ox+Math.min(a,c2)*S+5,oy+Math.min(b,d)*S+5,(Math.abs(a-c2)+1)*S-10,(Math.abs(b-d)+1)*S-10,10,'rgba(255,155,74,.9)',INK,2));if(sel)box(x,ox+sel[0]*S+3,oy+sel[1]*S+3,S-6,S-6,8,null,RED,4);
+   const [bl,wh]=stat();box(x,14,120,130,80,12,'rgba(255,255,255,.95)',INK,2);txt(x,`Black left: ${bl}`,79,152,15);txt(x,`White left: ${wh}`,79,180,15)}},
+ why:'Every domino covers <b>one black and one white</b> square, wherever you put it. That never changes, so it\'s called an <b>invariant</b>. Opposite corners of a chessboard are the <b>same colour</b>, so removing them leaves 2 more of one colour than the other. However you place the dominoes, you can never cover them all. Remove two corners of <b>different</b> colours instead and a tiling is possible. Looking for something that stays the same is a common trick in olympiad problems.',
+ home:'Draw a 4 × 4 grid and shade it like a chessboard. Remove any two squares. Predict whether dominoes can cover the rest, then try.',
+ det:{q:'A 5 × 5 board has 25 squares. Can it be covered exactly by dominoes?',opts:['No: 25 is odd, and dominoes cover 2 squares each','Yes, easily','Yes, if you start from a corner'],a:0,why:'Any number of dominoes covers an even number of squares, and 25 is odd. Another invariant!'}};
+
+/* ---------- 12. Counterexamples ---------- */
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d==0)return false;return true};
+const CLM=[['n × n + n + 41 is always a prime number',n=>isP(n*n+n+41),n=>`${n}×${n}+${n}+41 = ${n*n+n+41}${isP(n*n+n+41)?' (prime)':' = 41 × 41, not prime!'}`,false],
+ ['Every odd number bigger than 1 is prime',n=>{const m=2*n+1;return isP(m)},n=>{const m=2*n+1;return `${m} is ${isP(m)?'prime':'not prime ('+m+' = '+[...Array(m).keys()].find(d=>d>1&&m%d==0)+' × '+m/[...Array(m).keys()].find(d=>d>1&&m%d==0)+')'}`},false],
+ ['Three numbers in a row always add up to a multiple of 3',n=>(3*n+3)%3==0,n=>`${n} + ${n+1} + ${n+2} = ${3*n+3} = 3 × ${n+1}`,true],
+ ['Doubling a number always makes it bigger',n=>2*n>n,n=>`2 × ${n} = ${2*n}${2*n>n?', bigger':', not bigger!'}`,false]];
+const M_ce={id:'counterexample',title:'One example can break it',tag:'Proof: always true',
+ intro:'A rule can work 39 times and still be wrong. One example that breaks it is enough.',
+ clip:{D:12,caps:[[0,'Claim: n × n + n + 41 always gives a prime number.'],[3,'n = 1: 43, prime. n = 2: 47, prime. n = 3: 53, prime…'],[6.4,'It keeps working all the way to n = 39!'],[9,'Then n = 40 gives 1681 = 41 × 41. The claim is false.']],
+  draw(x,t){paper(x);chip(x,'n × n + n + 41 is prime?',320,50,22);const k=t<9?Math.min(39,Math.floor(Math.pow(t/9,2)*39)+1):40;for(let i=1;i<=Math.min(k,39);i++)circ(x,40+((i-1)%13)*46,110+Math.floor((i-1)/13)*46,14,GRN,INK,2);if(k==40){circ(x,40+12*46+46,202,16,RED,INK,2);chip(x,'n = 40: 1681 = 41 × 41  ✗',320,310,22,'#ffe3e3')}}},
+ predict:{q:'A rule works for the first 39 numbers you try. Has it been proved true?',opts:['No: it could still fail for another number','Yes: 39 is plenty of evidence','Yes, if the numbers were chosen randomly'],a:0},
+ mission:'Pick a claim and hunt for a counterexample: a number that breaks it. One of the claims can\'t be broken. Find out which, and why.',
+ sim(st){st.innerHTML='';const {x}=mk(st);
+  st.insertAdjacentHTML('beforeend',`<div class="ctl"><label for="cc">Claim</label><select id="cc" class="num" style="width:auto;max-width:100%">${CLM.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join('')}</select></div><div class="ctl"><label for="cn">n</label><input type="range" id="cn" min="0" max="50" value="1"><b id="cnv"></b></div><p class="read" id="r"></p>`);
+  let found={};$('#cc').onchange=()=>{$('#r').textContent=''};
+  frame=(t)=>{const ci=+$('#cc').value,C=CLM[ci],n=+$('#cn').value;$('#cnv').textContent=n;const ok=C[1](n);paper(x);chip(x,C[0],320,46,17);chip(x,C[2](n),320,140,19,ok?'#d8f5e3':'#ffe3e3');
+   if(!ok&&!found[ci]){found[ci]=n;burst()}chip(x,ok?'works for this n':'COUNTEREXAMPLE!',320,210,22,ok?'#fff':'#ffe3e3');
+   $('#r').textContent=C[3]?'Can\'t break it? n + (n+1) + (n+2) = 3n + 3 = 3 × (n + 1). That proves it for every n.':found[ci]!==undefined?`Broken by n = ${found[ci]}. One counterexample is enough.`:'Keep hunting. Try small numbers, 0, and big ones.'}},
+ why:'A <b>counterexample</b> is one case where a claim fails. Just one is enough to show the claim is false, however many times it worked before. The formula n × n + n + 41 gives primes for n = 0 to 39, and then fails at 40. That\'s why mathematicians don\'t trust patterns until they have a <b>proof</b>: a reason that covers every case. "Three numbers in a row add to a multiple of 3" survives because n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1), which is always a multiple of 3. Don\'t forget awkward numbers: doubling 0 doesn\'t make it bigger!',
+ home:'Make a claim that works for the first 5 numbers but fails later. Challenge someone to find your counterexample.',
+ det:{q:'"Every number ending in 3 is prime." Which number breaks the claim?',opts:['33','13','23'],a:0,why:'33 = 3 × 11. One counterexample and the claim is finished.'}};
+
+/* ---------- extra content ---------- */
+const EX={
+sticks:{learn:[['What is n?','The letter n just means "the number of squares, whatever it is". It lets one sentence talk about 1 square, 10 squares and a billion squares at once.'],['Two ways, one answer','Some people see 1 + 3n: one stick, then 3 per square. Others see 4 + 3(n − 1): the first square, then 3 for each of the others. Try both with n = 5. They always give the same answer, so they are equal expressions.'],['Why rules beat counting','Counting 1,000 squares would take ages, and you might miscount. The rule takes one calculation.']],
+ quiz:[['How many sticks for 5 squares in a row?',['16','20','15'],0,'3 × 5 + 1 = 16.'],['Which rule is the same as 4 + 3(n − 1)?',['3n + 1','4n','3n + 4'],0,'4 + 3n − 3 = 3n + 1.'],['With 61 sticks, how many squares can you make in a row?',['20','15','61'],0,'3n + 1 = 61, so 3n = 60 and n = 20.']],
+ ch:'Challenge: how many squares can you make with exactly 100 sticks? Use the slider to explore, then check with the rule.'},
+machines:{learn:[['Clever inputs','Try 0 first: it shows what gets added. Then try 1 and 2 to see how much it grows each step. Finally try 10 to check your guess on a big number.'],['Running it backwards','If a machine doubles then adds 3, the reverse machine takes away 3 then halves. Undoing a rule step by step, in reverse order, is how you solve equations.'],['Order matters','"Add 2, then times 3" turns 4 into 18. "Times 3, then add 2" turns 4 into 14. Same steps, different order, different machine.']],
+ quiz:[['A machine doubles then adds 3. It outputs 15. What went in?',['6','9','7'],0,'15 − 3 = 12, then 12 ÷ 2 = 6.'],['"Add 2, then times 3". What does 4 become?',['18','14','12'],0,'4 + 2 = 6, then 6 × 3 = 18.'],['For a rule like "times something, add something", which input shows what\'s added?',['0','1','10'],0,'Anything times 0 is 0, so only the added part is left.']],
+ ch:'Challenge: go back and crack the first three machines again, using only two inputs each.'},
+triangles:{learn:[['Pairing up','1 + 100 = 101, 2 + 99 = 101, 3 + 98 = 101 … There are 50 pairs, so the total is 50 × 101 = 5050. This is the same idea as the two triangles making a rectangle.'],['Triangles everywhere','Ten-pin bowling has 10 pins in a triangle of 4 rows. A snooker game starts with 15 red balls: a triangle of 5 rows.'],['A picture that proves','Two triangles of n rows always make an n by (n + 1) rectangle. Because the picture works for every size, it proves the rule, not just checks it.']],
+ quiz:[['What is 1 + 2 + … + 20?',['210','200','400'],0,'20 × 21 ÷ 2 = 210.'],['15 snooker balls make a triangle with how many rows?',['5','15','3'],0,'1 + 2 + 3 + 4 + 5 = 15.'],['Two triangles with 6 rows make a rectangle of what size?',['6 by 7','6 by 6','12 by 6'],0,'n by (n + 1).']],
+ ch:'Challenge: find the first triangle number bigger than 100.'},
+thinknumber:{learn:[['Cups and counters','A cup can hold any number, so a picture with cups is a calculation with an unknown. Two cups and 10 counters means "double your number and add 10", whatever the number is.'],['Letters are cups','Algebra writes n instead of drawing a cup: 2 cups and 10 counters is 2n + 10. Same idea, faster to write.'],['Designing tricks','To make a trick that always gives the same answer, make sure your steps lead to "your number plus something", then take your number away.']],
+ quiz:[['Double, add 6, halve, take away your number. What\'s left?',['3','6','Your number'],0,'2n + 6, then n + 3, then 3.'],['Halve "2 cups and 4 counters". What do you get?',['1 cup and 2 counters','2 cups and 2 counters','1 cup and 4 counters'],0,'Halve both the cups and the counters.'],['Which trick does NOT always give the same answer?',['Times 10, divide by 5, take away your number','Add 5, take away your number','Double, add 8, halve, take away your number'],0,'10n ÷ 5 = 2n, minus n leaves n: your own number, which changes.']],
+ ch:'Challenge: set your number to 50, then predict each step in your head before you click.'},
+shapes:{learn:[['Compare the rows','When one row has everything another row has plus something extra, subtract: the difference in totals is the value of the extra part.'],['Swap one thing for another','If ★ + ★ = ♥, you can swap any ♥ for ★ + ★. Swapping is called substitution, and it lets you get rid of one mystery.'],['From shapes to letters','Write ▲ as t and ● as c: "2t + c = 10, t + c = 7". Mathematicians use letters because they\'re quicker, but the thinking is exactly the same.']],
+ quiz:[['▲ + ▲ + ▲ = 15. What is ▲?',['5','3','12'],0,'15 ÷ 3 = 5.'],['a + b = 10 and a is 2 more than b. What is a?',['6','4','8'],0,'b + 2 + b = 10, so b = 4 and a = 6.'],['♥ + ♥ = ★ and ★ + ♥ = 9. What is ♥?',['3','6','4'],0,'Swap ★ for ♥ + ♥: three hearts make 9.']],
+ ch:'Challenge: solve all three puzzles without guessing. Explain each step out loud.'},
+always:{learn:[['Test the awkward numbers','0 and 1 behave strangely: 0 × anything is 0, and 1 × anything stays the same. Many claims break on them.'],['Why testing can\'t prove "always"','There are infinitely many numbers, so you can never test them all. To be sure, you need a reason that works for every number.'],['A reason with a picture','Draw (n + 3) × 2 as two bars, each made of n and 3. Rearranged, that\'s two n\'s and two 3\'s: 2n + 6. The picture works for any n.']],
+ quiz:[['"n × 1 = n" is…',['Always true','Sometimes true','Never true'],0,'Multiplying by 1 changes nothing.'],['"n + n is odd" is…',['Never true','Always true','Sometimes true'],0,'n + n = 2n, which is always even.'],['Why isn\'t testing 1,000 numbers a proof?',['There are infinitely many more numbers','1,000 is too small to count','Computers can\'t check maths'],0,'A reason is needed to cover every case.']],
+ ch:'Challenge: for each claim, find the numbers where it\'s true and the numbers where it\'s false.'},
+bridges:{learn:[['Leonhard Euler','Euler (1707–1783) was one of the greatest mathematicians ever. His 1736 answer to the bridge puzzle started a whole new branch of maths: graph theory.'],['Odd and even dots','Count the lines at each dot. If every dot is even, you can start anywhere and end back where you began. If exactly 2 are odd, start at one and finish at the other.'],['Graphs today','Sat-navs, delivery routes, the internet and social networks are all modelled as dots and lines.']],
+ quiz:[['How many odd dots does Königsberg have?',['4','2','0'],0,'All four land masses have an odd number of bridges.'],['A drawing has 0 odd dots. Where can you start?',['Anywhere','Only at a corner','It\'s impossible'],0,'And you\'ll finish where you started.'],['What did Euler throw away to solve the puzzle?',['The shapes and distances: only dots and lines mattered','The bridges','The river'],0,'That\'s abstraction.']],
+ ch:'Challenge: trace the house drawing. Which dot must you start from, and why?'},
+binary:{learn:[['Place value','In 352, the 3 is worth 300 because of its place. Binary works the same way, but each place is worth 2 times the next instead of 10 times.'],['Why computers use it','A tiny switch in a computer chip is either on or off. Billions of them, each storing a 0 or 1, can store numbers, words, music and pictures.'],['A mind-reading trick','Write the numbers 1–31 on 5 cards: card 1 lists numbers using bulb 1, card 2 those using bulb 2, and so on. Ask a friend which cards show their number, then add the first number on each of those cards.']],
+ quiz:[['What is 10110 in binary as a normal number?',['22','10','11'],0,'16 + 4 + 2 = 22.'],['How is 7 written in binary with 3 bulbs?',['111','007','101'],0,'4 + 2 + 1 = 7.'],['Why does each number have only one binary pattern?',['Each bulb is worth more than all the smaller ones together','Because computers say so','Because there are 5 bulbs'],0,'16 is more than 8 + 4 + 2 + 1 = 15, so you\'re never forced to choose.']],
+ ch:'Challenge: show 31, then 16. What do you notice about the patterns?'},
+mapcolours:{learn:[['The Four Colour Theorem','Any map drawn on a flat surface can be coloured with at most 4 colours so that no neighbours match. Countries touching at just a single point don\'t count as neighbours.'],['Odd rings','A ring of neighbours can alternate between 2 colours only if the ring has an even number of countries. An odd ring needs 3.'],['Not just maps','The same puzzle schedules exams so no student has two at once, and gives radio stations frequencies that don\'t interfere.']],
+ quiz:[['What did mathematicians prove in 1976?',['4 colours are always enough for a flat map','3 colours are always enough','Some maps need 5 colours'],0,'Appel and Haken, with help from a computer.'],['In the dots-and-lines version, what is a line?',['A border shared by two countries','A road','A river'],0,'Joined dots must get different colours.'],['A ring of 5 countries round a middle one needs how many colours?',['4','3','5'],0,'The odd ring needs 3, and the middle needs one more.']],
+ ch:'Challenge: colour Map 2 using exactly 4 colours. Which country must have a colour all to itself?'},
+oddeven:{learn:[['What "even" really means','An even number is one that can be split into pairs with nothing left over. That definition is all you need for these proofs.'],['From pictures to letters','An even number can be written 2a and an odd number 2a + 1. Then odd + odd = 2a + 1 + 2b + 1 = 2(a + b + 1): even.'],['Checking isn\'t proving','10 examples make you confident. A proof makes you certain, because it explains why it must happen every time.']],
+ quiz:[['Even + even is…',['Always even','Always odd','Sometimes odd'],0,'Pairs + pairs = pairs.'],['Odd + even is…',['Always odd','Always even','Sometimes even'],0,'Only one leftover, with nothing to pair with.'],['Odd × odd is…',['Always odd','Always even','Sometimes even'],0,'For example 3 × 5 = 15. Rows of pairs, plus one leftover row and column that meet at one leftover dot.']],
+ ch:'Challenge: with the numbers hidden, explain out loud why odd + odd is even without using any example.'},
+dominoes:{learn:[['Invariants','An invariant is something that stays the same, whatever moves you make. If the start and the goal have different values of it, the goal is impossible.'],['Colouring to prove','Colouring the board isn\'t part of the puzzle: mathematicians add it as a tool. Clever colourings solve many tiling puzzles.'],['Gomory\'s theorem','Ralph Gomory proved that if you remove one black and one white square from a chessboard, anywhere, dominoes can always cover the rest.']],
+ quiz:[['What does every domino cover?',['One black and one white square','Two black squares','Two white squares'],0,'Neighbouring squares are always different colours.'],['Opposite corners of a chessboard are…',['The same colour','Different colours','Sometimes the same'],0,'Both corners on the same diagonal share a colour.'],['What is an invariant?',['Something that never changes, whatever you do','A type of domino','A board with corners removed'],0,'If it doesn\'t match between the start and the goal, the goal is impossible.']],
+ ch:'Challenge: on the "two top corners" board, can you cover every square?'},
+counterexample:{learn:[['Euler\'s prime formula','Euler noticed in 1772 that n × n + n + 41 gives primes for n = 0 to 39. It\'s one of the most famous examples of a pattern that eventually breaks.'],['Proving vs. breaking','To break a claim: find one counterexample. To prove a claim: find a reason that works for every case. Breaking is often much easier.'],['Famous unsolved claims','Goldbach\'s conjecture says every even number bigger than 2 is the sum of two primes. It has been checked for numbers up to 4 × 10¹⁸, but nobody has proved it.']],
+ quiz:[['How many counterexamples does it take to break a claim?',['One','Ten','A hundred'],0,'A single failure means it\'s not always true.'],['Which number breaks "every odd number is prime"?',['9','7','11'],0,'9 = 3 × 3.'],['Why is Goldbach\'s conjecture still unsolved?',['It has been checked for huge numbers but never proved for all','Nobody has tested it','It was shown false'],0,'Checking isn\'t proving.']],
+ ch:'Challenge: find the smallest counterexample for every claim that can be broken.'}
+};
+const SORT={
+sticks:{q:'Does each rule fit the pattern 4, 7, 10, 13…?',g:['Fits','Doesn\'t fit'],items:[['3n + 1',0],['4n',1],['1 + 3n',0],['4 + 3(n − 1)',0],['n + 3',1],['3(n + 1) − 2',0]]},
+machines:{q:'Could this machine turn 3 into 9?',g:['Could','Couldn\'t'],items:[['times 3',0],['add 6',0],['times itself',0],['add 3',1],['double, then add 3',0],['double',1]]},
+triangles:{q:'Triangle number or not?',g:['Triangle number','Not'],items:[['21',0],['28',0],['30',1],['36',0],['40',1],['45',0]]},
+thinknumber:{q:'Does the trick always give the same answer?',g:['Always the same','Changes'],items:[['Double, add 8, halve, take away your number',0],['Add 5, take away your number',0],['Double, add 1',1],['Times 3, add 9, divide by 3, take away your number',0],['Add 10, double',1],['Times 10, divide by 5, take away your number',1]]},
+shapes:{q:'If ▲ = 3 and ● = 4, true or false?',g:['True','False'],items:[['▲ + ● = 7',0],['▲ + ▲ = ●',1],['▲ + ▲ + ▲ = 9',0],['● − ▲ = 1',0],['▲ + ▲ + ● = 11',1],['● + ● = 8',0]]},
+always:{q:'Always, sometimes or never true?',g:['Always','Sometimes','Never'],items:[['n × 0 = 0',0],['n + 2 is even',1],['n − n = 1',2],['n × 2 is even',0],['n is bigger than 5',1],['n + 3 = n + 4',2]]},
+bridges:{q:'Possible to draw without lifting your pen?',g:['Possible','Impossible'],items:[['0 odd dots',0],['2 odd dots',0],['4 odd dots',1],['Königsberg',1],['A plain square',0],['A square with both diagonals',1]]},
+binary:{q:'Is the binary right?',g:['Right','Wrong'],items:[['5 = 101',0],['8 = 1000',0],['6 = 111',1],['12 = 1100',0],['3 = 11',0],['9 = 1010',1]]},
+mapcolours:{q:'How many colours are needed?',g:['2','3','4'],items:[['A row of countries in a line',0],['Three countries all touching each other',1],['A ring of 6 countries',0],['A ring of 5 countries',1],['A middle country inside a ring of 5',2],['Four countries all touching each other',2]]},
+oddeven:{q:'Always odd or always even?',g:['Always odd','Always even'],items:[['odd + odd',1],['odd + even',0],['even + even',1],['odd × odd',0],['odd × even',1],['odd + odd + odd',0]]},
+dominoes:{q:'Can dominoes cover it exactly?',g:['Possible','Impossible'],items:[['A full chessboard',0],['Chessboard, opposite corners removed',1],['A 5 × 5 board',1],['Chessboard, one black and one white square removed',0],['A 2 × 7 board',0],['A 3 × 3 board',1]]},
+counterexample:{q:'Can the claim be broken?',g:['Can be broken','Always true'],items:[['Every odd number is prime',0],['n + n is even',1],['Doubling always makes a number bigger',0],['Three numbers in a row add to a multiple of 3',1],['Every number ending in 3 is prime',0],['n × 0 = 0',1]]}
+};
+const ICON={
+sticks:'<path d="M6 18 h18 v18 h-18z M24 18 h18 v18" stroke="#15172a" stroke-width="4" fill="none"/><path d="M42 18 h8 M42 36 h8" stroke="#15172a" stroke-width="4" stroke-dasharray="3 3"/>',
+machines:'<rect x="12" y="14" width="32" height="28" rx="6" fill="#fff" stroke="#15172a" stroke-width="4"/><text x="28" y="35" text-anchor="middle" font-size="18" font-weight="800" fill="#15172a">?</text><path d="M2 28 h10 M44 28 h10" stroke="#15172a" stroke-width="4"/>',
+triangles:'<g fill="#15172a"><circle cx="28" cy="12" r="4"/><circle cx="21" cy="24" r="4"/><circle cx="35" cy="24" r="4"/><circle cx="14" cy="36" r="4"/><circle cx="28" cy="36" r="4"/><circle cx="42" cy="36" r="4"/></g>',
+thinknumber:'<path d="M16 14 h24 l-4 30 h-16z" fill="#fff" stroke="#15172a" stroke-width="4" stroke-linejoin="round"/><circle cx="46" cy="40" r="5" fill="#15172a"/>',
+shapes:'<path d="M14 40 l10 -18 l10 18z" fill="#fff" stroke="#15172a" stroke-width="4"/><circle cx="42" cy="30" r="9" fill="#fff" stroke="#15172a" stroke-width="4"/>',
+always:'<path d="M10 28 l10 10 l26 -24" stroke="#15172a" stroke-width="5" fill="none"/>',
+bridges:'<circle cx="14" cy="14" r="5" fill="#15172a"/><circle cx="42" cy="14" r="5" fill="#15172a"/><circle cx="28" cy="42" r="5" fill="#15172a"/><path d="M14 14 h28 l-14 28z M14 14 q14 14 14 28" stroke="#15172a" stroke-width="3" fill="none"/>',
+binary:'<text x="28" y="36" text-anchor="middle" font-size="20" font-weight="800" fill="#15172a">101</text>',
+mapcolours:'<path d="M6 10 h22 v18 h-22z" fill="#fff" stroke="#15172a" stroke-width="3"/><path d="M28 10 h22 v26 h-22z" fill="#15172a"/><path d="M6 28 h22 v18 h-22z" fill="#15172a" opacity=".45"/>',
+oddeven:'<g fill="#15172a"><circle cx="12" cy="18" r="5"/><circle cx="12" cy="34" r="5"/><circle cx="26" cy="18" r="5"/><circle cx="26" cy="34" r="5"/><circle cx="42" cy="18" r="5"/></g>',
+dominoes:'<rect x="8" y="8" width="20" height="20" fill="#15172a"/><rect x="28" y="28" width="20" height="20" fill="#15172a"/><rect x="8" y="8" width="40" height="40" fill="none" stroke="#15172a" stroke-width="3"/>',
+counterexample:'<path d="M12 12 l32 32 M44 12 l-32 32" stroke="#15172a" stroke-width="5"/>'
+};
+const TOPICS=[['Spot the rule','#ffd23f',[M_sticks,M_mach,M_tri]],['Letters for numbers','#9fd8ff',[M_think,M_shapes,M_asn]],['Same idea in disguise','#b5e48c',[M_bridge,M_bin,M_map]],['Proof: why it\'s always true','#f7a6c9',[M_odd,M_dom,M_ce]]];
+TOPICS.forEach(([,,ls])=>ls.forEach(l=>l.more=EX[l.id]));
+TOPICS.forEach(([,c,ls])=>ls.forEach(l=>l.color=c));
+const L=TOPICS.flatMap(t=>t[2]);
+
+
+/* ---------- app ---------- */
+const STEPS_S=['watch','predict','experiment','why','detective'],STEPS_L=['watch','predict','experiment','why','learn0','check0','sort','challenge','learn1','check1','learn2','check2','detective'];
+let L0,step=0,ready=false,picked=null,tries=0,sortPick=[];
+const STEPS_OF=l=>l.more?STEPS_L:STEPS_S;
+
+function burst(){
+  const r=$('#go').getBoundingClientRect(),cols=[K.acc,K.sun,K.sky,'#a6e36b'];
+  for(let i=0;i<24;i++){const d=document.createElement('i');d.className='burst';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+'px';d.style.background=cols[i%4];document.body.append(d);
+    const a=Math.random()*Math.PI,v=90+Math.random()*140;
+    d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v*(Math.random()<.5?-1:1)}px,${-Math.sin(a)*v-50}px) rotate(${360*Math.random()}deg)`,opacity:0}],{duration:850,easing:'ease-out'}).onfinish=()=>d.remove()}
+}
+function home(){
+  frame=null;$('#lesson').hidden=true;$('#home').hidden=false;
+  $('#mfill').style.width=done.size/L.length*100+'%';
+  let k=0;$('#tiles').innerHTML=TOPICS.map(([name,col,ls])=>`<section class="topic"><h2><span style="background:${col}"></span>${name}<em>${ls.filter(l=>done.has(l.id)).length} of ${ls.length} done</em></h2><div class="grid">`+ls.map(l=>`<a class="tile" href="#${l.id}" style="background:${l.color};animation-delay:${k++*50}ms">${done.has(l.id)?'<span class="done">Done</span>':''}<svg viewBox="0 0 56 56" aria-hidden="true">${ICON[l.id]||''}</svg><b>${l.title}</b><span>${l.tag}</span></a>`).join('')+'</div></section>').join('');
+}
+function setFoot(kind,html,label,en){const f=$('#foot');f.className='foot'+(kind?' '+kind:'');$('#fbk').innerHTML=html||'';$('#go').textContent=label;$('#go').disabled=!en}
+function perm(n,seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))|0;return [...Array(n).keys()].map(i=>[i,Math.sin(h+i*7.13)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0])}
+function opts(list,seed){return `<div class="opts">${perm(list.length,seed).map(i=>`<button type="button" data-o="${i}">${list[i]}</button>`).join('')}</div>`}
+function mcq(l,s){if(s=='detective')return l.det;if(s.startsWith('check')){const[q,o,a,w]=l.more.quiz[+s.slice(5)];return{q,opts:o,a,why:w}}return null}
+function render(){
+  const l=L0,S=STEPS_OF(l),s=S[step],tag=`<span class="tag" style="background:${l.color}">`;
+  $('#pg').style.width=step/S.length*100+'%';ready=false;picked=null;tries=0;frame=null;
+  let st=$('#stage');const f=st.cloneNode(false);st.replaceWith(f);st=f;st.hidden=true;
+  let h='';
+  if(s=='watch'){h=`${tag}${l.tag}</span><h2>${l.title}</h2><p>${l.intro}</p>`;st.hidden=false;clip(st,l)}
+  if(s=='predict')h=`${tag}Predict</span><h2>What will happen?</h2><p>Make a guess. It\'s fine to be wrong.</p><p class="big">${l.predict.q}</p>${opts(l.predict.opts,l.predict.q)}`;
+  if(s=='experiment'){h=`${tag}Explore</span><h2>Try it</h2><p><b>Your mission:</b> ${l.mission}</p>`;st.hidden=false;l.sim(st)}
+  if(s=='why')h=`${tag}Why it works</span><h2>The big idea</h2><div class="card"><p style="margin:0">${l.why}</p></div><div class="card home-try" style="animation-delay:.15s"><h3>Try it yourself</h3><p style="margin:0">${l.home}</p></div>`;
+  if(s.startsWith('learn')){const[t,x]=l.more.learn[+s.slice(5)];h=`${tag}Learn more</span><h2>${t}</h2><div class="card"><p style="margin:0;font-size:19px">${x}</p></div>`}
+  if(s.startsWith('check')){const m=mcq(l,s);h=`${tag}Quick check ${+s.slice(5)+1} of 3</span><p class="big" style="margin-top:12px">${m.q}</p>${opts(m.opts,m.q)}`}
+  if(s=='challenge'){h=`${tag}Challenge</span><h2>Back to the lab</h2><p class="big">${l.more.ch}</p>`;st.hidden=false;l.sim(st)}
+  if(s=='facts'){const F=FACTS[l.id]||[];h=`${tag}Fast facts</span><h2>Did you know?</h2><div class="facts">`+F.map((f,i)=>`<div class="card fact" style="animation-delay:${i*.08}s"><b>${i+1}</b><p style="margin:0">${f}</p></div>`).join('')+'</div>'}
+  if(s=='videos'){const v=VIDS[l.id]||[];h=`${tag}Watch real footage</span><h2>Real videos</h2><p>These open in a new tab, from NASA and other trusted sources.</p>`+v.map(([t,src,u])=>`<a class="vid" href="${u}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span><b>${t}</b><small>${src}</small></span></a>`).join('')}
+  if(s=='sort'){const S2=SORT[l.id];sortPick=S2.items.map(()=>-1);h=`${tag}Sort it</span><h2>Sorting challenge</h2><p class="big">${S2.q}</p><div class="sortl">`+perm(S2.items.length,S2.q).map(i=>`<div class="srow" data-i="${i}"><span>${S2.items[i][0]}</span><span class="sbtn">${S2.g.map((g,k)=>`<button type="button" data-s="${i},${k}">${g}</button>`).join('')}</span></div>`).join('')+'</div>'}
+  if(s=='talk')h=`${tag}Talk about it</span><h2>Class discussion</h2><div class="card"><p class="big" style="margin:0">${l.more.talk}</p></div><div class="card" style="animation-delay:.15s"><h3>Key words</h3>${l.more.words.map(([w,d])=>`<p style="margin:8px 0 0"><b>${w}</b>: ${d}</p>`).join('')}</div>`;
+  if(s=='detective')h=`${tag}Maths detective</span><h2>Can you crack it?</h2><p class="big">${l.det.q}</p>${opts(l.det.opts,l.det.q)}`;
+  $('#panel').innerHTML=`<div class="step">${h}</div>`;
+  if(s=='predict'||mcq(l,s)||s=='sort')setFoot('','','Check',false);else setFoot('','','Continue',true);
+  $('#panel').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(ready)return;const[i,k]=b.dataset.s.split(',').map(Number);sortPick[i]=k;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x==b));b.closest('.srow').classList.remove('bad','good');setFoot('','','Check',sortPick.every(v=>v>=0))});
+  $('#panel').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(ready)return;$('#panel').querySelectorAll('[data-o]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');picked=+b.dataset.o;setFoot('','','Check',true)});
+  window.scrollTo({top:0});
+}
+function go(){
+  const l=L0,S=STEPS_OF(l),s=S[step],m=mcq(l,s);
+  if(s=='sort'&&!ready){const S2=SORT[l.id];let ok=0;S2.items.forEach((it,i)=>{const r=$(`.srow[data-i="${i}"]`),good=sortPick[i]==it[1];if(good)ok++;r.classList.toggle('good',good);r.classList.toggle('bad',!good)});
+    if(ok==S2.items.length){ready=true;burst();setFoot('ok','All sorted!<small>Every one is in the right group.</small>','Continue',true)}
+    else{tries++;if(tries>=2){ready=true;S2.items.forEach((it,i)=>{const r=$(`.srow[data-i="${i}"]`);r.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('sel',k==it[1]));r.classList.remove('bad');r.classList.add('good')});setFoot('no',`${ok} of ${S2.items.length} right.<small>The correct groups are now shown.</small>`,'Continue',true)}
+    else setFoot('no',`${ok} of ${S2.items.length} right.<small>Fix the ones marked in orange, then check again.</small>`,'Check',true)}return}
+  if(ready||(s!='predict'&&!m)){
+    if(step<S.length-1){step++;render()}else{done.add(l.id);save();location.hash=''}return}
+  const lock=()=>$('#panel').querySelectorAll('[data-o]').forEach(x=>x.disabled=true);
+  if(s=='predict'){ready=true;lock();
+    if(picked==l.predict.a){burst();setFoot('ok','Great prediction!<small>Now explore it.</small>','Test it',true)}
+    else setFoot('no','Interesting guess!<small>Let\'s explore and find out.</small>','Test it',true);return}
+  const last=s=='detective',nx=last?'Finish lesson':'Continue';
+  if(picked==m.a){ready=true;lock();burst();setFoot('ok',`${last?'Case closed!':'Correct!'}<small>${m.why}</small>`,nx,true);if(last)$('#pg').style.width='100%'}
+  else{tries++;const p=$('#panel .step');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');
+    if(tries>=2){ready=true;lock();setFoot('no',`The answer: ${m.opts[m.a]}.<small>${m.why}</small>`,nx,true)}
+    else setFoot('no','Not quite.<small>Have another think, then try again.</small>','Check',true)}
+}
+function route(){const l=L.find(x=>x.id==location.hash.slice(1));frame=null;if(!l){home();return}L0=l;step=0;$('#home').hidden=true;$('#lesson').hidden=false;render()}
+$('#go').addEventListener('click',go);
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
